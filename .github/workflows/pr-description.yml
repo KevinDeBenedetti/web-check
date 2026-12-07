@@ -19,7 +19,7 @@ permissions: {}
 jobs:
   describe:
     # @main like the other shared workflows of this repository (ci-cd.yml).
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/pr-description.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/pr-description.yml@8f5baf7126bd980d9b00c4ded1bdf022a3124647 # main
     permissions:
       contents: read          # check out the pull request history
       pull-requests: write    # rewrite the managed block of the PR body

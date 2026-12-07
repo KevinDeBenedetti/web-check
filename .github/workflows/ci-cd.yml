@@ -18,7 +18,7 @@ jobs:
   python:
     name: Python CI
     if: github.event_name == 'pull_request'
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-python.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/ci-python.yml@8f5baf7126bd980d9b00c4ded1bdf022a3124647 # main
     with:
       python-version: "3.12"
       working-directory: "."
@@ -56,7 +56,7 @@ jobs:
   security:
     name: Security
     if: github.event_name == 'pull_request'
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/security.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/security.yml@8f5baf7126bd980d9b00c4ded1bdf022a3124647 # main
     with:
       run-node-audit: false
       run-python-audit: true
@@ -73,7 +73,7 @@ jobs:
   bot-check:
     name: Bot check
     if: github.event_name == 'pull_request'
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/check-bot-commits.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/check-bot-commits.yml@8f5baf7126bd980d9b00c4ded1bdf022a3124647 # main
     with:
       # Renovate commits through the API with the release App's token.
       allowed-bots: '["release-please-global[bot]", "renovate[bot]"]'
@@ -104,7 +104,7 @@ jobs:
   release:
     name: Release
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/release.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/release.yml@8f5baf7126bd980d9b00c4ded1bdf022a3124647 # main
     # No token secret: release-please runs on GITHUB_TOKEN (needs "Allow GitHub
     # Actions to create and approve pull requests"; CI on the release PR waits
     # for "Approve workflows to run").
@@ -126,7 +126,7 @@ jobs:
       deployments: write   # environment record
       id-token: write      # sign the image attestation (Sigstore)
       attestations: write  # store the attestation
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docker.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docker.yml@8f5baf7126bd980d9b00c4ded1bdf022a3124647 # main
     with:
       image-name: web-check-api
       context: "."
@@ -139,7 +139,7 @@ jobs:
   deploy-docs:
     name: Sync docs → central repo
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docs.yml@main
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docs.yml@8f5baf7126bd980d9b00c4ded1bdf022a3124647 # main
     with:
       client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
     secrets:
