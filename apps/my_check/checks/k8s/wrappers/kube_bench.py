@@ -29,8 +29,8 @@ from my_check.types import (
 
 # Pinned by digest; Renovate moves tag and digest together (customManagers in renovate.json).
 KUBE_BENCH_IMAGE = (
-    "docker.io/aquasec/kube-bench:v0.16.0"
-    "@sha256:75506f222d1eb6ce2a751a5533bdc0a3b54c898e2e49e7751d0ee22cfb862679"
+    "docker.io/aquasec/kube-bench:v0.17.0"
+    "@sha256:6ec44f70a156bc2b622a421c6848b280bfd514fd28ae198d8e78ea1c943984ea"
 )
 
 # Host paths of upstream's job.yaml (volume name, host path, mount path), all read-only.
