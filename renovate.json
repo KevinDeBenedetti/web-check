@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Dependency updates of web-check, run by .github/workflows/renovate.yml, on top of the shared preset KevinDeBenedetti/renovate-config: Monday-morning pull requests (Europe/Paris), nothing published less than 3 days ago, OSV security updates that never wait, actions and images pinned to their digest, weekly lock file maintenance. Renovate reads this file from main only: a change here takes effect once it is merged there.",
+  "description": "Dependency updates of web-check, by the scheduled Renovate run of KevinDeBenedetti/renovate-config (every four hours from 01:17 UTC, for each repository of its global.json), on top of its shared preset: Monday-morning pull requests (Europe/Paris), nothing published less than 3 days ago, OSV security updates that never wait, actions and images pinned to their digest, weekly lock file maintenance. Renovate reads this file from main only: a change here takes effect once it is merged there.",
   "extends": ["github>KevinDeBenedetti/renovate-config"],
   "customManagers": [
     {
@@ -62,7 +62,7 @@
       "groupName": "scanner images"
     },
     {
-      "description": "The actions of .github/workflows in one pull request, as `ci(deps)` (the `chore` rule above would otherwise override the preset's `ci`). The reusable workflows of github-workflows stay on @main: the preset leaves them alone.",
+      "description": "The actions of .github/workflows in one pull request, as `ci(deps)` (the `chore` rule above would otherwise override the preset's `ci`). The reusable workflows of github-workflows are not actions to Renovate (dep type `workflow`): the preset's github-workflows group moves their pins, in a weekly pull request left for review.",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],
       "groupName": "GitHub Actions",
