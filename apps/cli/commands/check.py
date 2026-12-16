@@ -2,7 +2,7 @@
 
 import structlog
 import typer
-from cli.report import dns_addresses, dns_summary, save_report
+from cli.report import dns_addresses, dns_http_status, dns_summary, save_report
 from cli.utils import APIClient, CLISettings, format_json
 from rich.console import Console
 from rich.markup import escape
@@ -291,7 +291,7 @@ def _display_check_report(url: str, step_results: list[dict]) -> None:
                 f"  Domain:     {data.get('domain', 'N/A')}",
                 f"  Resolvable: {data.get('resolvable', 'N/A')}",
                 f"  Addresses:  {dns_addresses(data)}",
-                f"  HTTP Code:  {data.get('http_status', 'N/A')}",
+                f"  HTTP Code:  {dns_http_status(data)}",
             ]
             console.print(
                 Panel(
