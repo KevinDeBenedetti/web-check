@@ -192,7 +192,7 @@ def generate_markdown_report(
                     ("Domain", f"`{data.get('domain', 'N/A')}`"),
                     ("Resolvable", "✅ Yes" if data.get("resolvable") else "❌ No"),
                     ("Addresses", dns_addresses(data)),
-                    ("HTTP Status", f"`{data.get('http_status', 'N/A')}`"),
+                    ("HTTP Status", f"`{dns_http_status(data)}`"),
                 ]
             )
         elif key == "dns_enum" and data:
@@ -393,6 +393,12 @@ def dns_summary(data: dict) -> str:
     if data.get("resolvable") is False:
         return "unresolvable"
     return ""
+
+
+def dns_http_status(data: dict) -> str:
+    """The status code of the HTTPS answer /api/quick/dns got, or N/A when it got none."""
+    code = data.get("http_status")
+    return "N/A" if code is None else str(code)
 
 
 def dns_addresses(data: dict) -> str:

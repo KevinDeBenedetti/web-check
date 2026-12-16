@@ -189,12 +189,14 @@ uv run alembic -c apps/alembic.ini check
 
 [Renovate](https://docs.renovatebot.com/) (`renovate.json`, on top of the shared
 preset [`KevinDeBenedetti/renovate-config`](https://github.com/KevinDeBenedetti/renovate-config))
-runs from `.github/workflows/renovate.yml` and opens its pull requests on Monday
-before 06:00 (Europe/Paris). It only proposes releases that are at least 3 days
-old; security fixes (GitHub and OSV advisories) are never delayed. It covers Python
-(`pyproject.toml` and `uv.lock`), the web UI (`apps/web`), the base images of the
-`Dockerfile`, the scanner images of `docker-compose.yml` and the GitHub Actions of
-the workflows. The Dependency Dashboard issue lists every pending update.
+is run by the scheduled workflow of `KevinDeBenedetti/renovate-config`, every four
+hours from 01:17 UTC, for each repository listed in its `global.json`. It opens its
+pull requests on Monday before 06:00 (Europe/Paris). It only proposes releases
+that are at least 3 days old; security fixes (GitHub and OSV advisories) are never
+delayed. It covers Python (`pyproject.toml` and `uv.lock`), the web UI
+(`apps/web`), the base images of the `Dockerfile`, the scanner images of
+`docker-compose.yml` and the GitHub Actions of the workflows. The Dependency
+Dashboard issue lists every pending update.
 
 - Minor and patch updates share one pull request per ecosystem.
 - Major versions come one per pull request, except the Vite toolchain (`vite`,
@@ -202,6 +204,9 @@ the workflows. The Dependency Dashboard issue lists every pending update.
   are upgraded together.
 - Actions and images are pinned to their digest, the version in a trailing
   comment; the lock files get a weekly maintenance pull request.
+- The reusable workflows of `KevinDeBenedetti/github-workflows` are pinned to a
+  commit too, and follow its releases in a weekly pull request of their own, left
+  for review.
 - `uv.lock` moves on its own; `pyproject.toml` only changes when a release falls
   outside a declared range (`sqlalchemy`, `sqlmap`).
 - Node.js majors are not proposed: move to the next LTS line by hand, in the
@@ -211,10 +216,11 @@ the workflows. The Dependency Dashboard issue lists every pending update.
   the `uv` image tag).
 - Commits are `chore(deps)` (`ci(deps)` for actions), so they cut no release.
 
-Renovate runs with a token of the release GitHub App, which the repository must
-hold as the variable `RELEASE_APP_CLIENT_ID` (the App's client ID) and the secret
-`RELEASE_APP_PRIVATE_KEY` (its private key), with the App installed on the
-repository. Until the variable is set, the scheduled run is skipped.
+Renovate needs only the release GitHub App installed on this repository: the run
+of `renovate-config` mints the App's token itself, and this repository holds no
+Renovate workflow. The variable `RELEASE_APP_CLIENT_ID` and the secret
+`RELEASE_APP_PRIVATE_KEY` stay, for the `deploy-docs` job of
+`.github/workflows/ci-cd.yml`.
 
 `renovate.json` is read from `main`: a change to it takes effect once merged.
 Check it before pushing:
