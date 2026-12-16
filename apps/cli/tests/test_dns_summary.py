@@ -1,8 +1,14 @@
 """The /api/quick/dns result reads the same in the terminal and in the saved report."""
 
 import pytest
-from cli.commands.check import _step_hints
-from cli.report import _step_detail, dns_addresses, dns_summary
+from cli.commands.check import _display_check_report, _step_hints
+from cli.report import (
+    _step_detail,
+    dns_addresses,
+    dns_http_status,
+    dns_summary,
+    generate_markdown_report,
+)
 
 
 @pytest.mark.parametrize(
@@ -28,3 +34,25 @@ def test_addresses_are_joined_or_not_available() -> None:
     assert dns_addresses({"addresses": ["192.0.2.1", "2001:db8::1"]}) == "192.0.2.1, 2001:db8::1"
     assert dns_addresses({"addresses": []}) == "N/A"
     assert dns_addresses({}) == "N/A"
+
+
+@pytest.mark.parametrize(
+    ("http_status", "shown"),
+    [(200, "200"), (None, "N/A")],
+    ids=["answers over HTTPS", "no HTTPS answer"],
+)
+def test_the_http_status_reads_the_same_in_the_check_panel_and_the_report(
+    http_status: int | None, shown: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    data = {"domain": "example.com", "resolvable": True, "addresses": ["192.0.2.1"]}
+    data["http_status"] = http_status
+    step = {"_step": "dns", "_label": "DNS", "status": "success", "duration_ms": 1, "data": data}
+
+    assert dns_http_status(data) == shown
+    assert f"| HTTP Status | `{shown}` |" in generate_markdown_report("https://example.com", [step])
+    _display_check_report("https://example.com", [step])
+    assert f"HTTP Code:  {shown}" in capsys.readouterr().out
+
+
+def test_a_missing_http_status_is_not_available() -> None:
+    assert dns_http_status({}) == "N/A"
