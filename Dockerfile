@@ -15,7 +15,7 @@ COPY apps/web/ ./
 RUN npm run build
 
 # ── API ─────────────────────────────────────────────────────────────────────
-FROM ghcr.io/astral-sh/uv:0.13.15-python3.12-trixie-slim@sha256:aaa014c13a1440b307ca45e18a8e70258f3045b48ca5f54ad29b90bd83446eb2
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.12-trixie-slim@sha256:fd279291e8bc9a27f105c097ecb4827625ef874b142a214bad13304dbeaaab91
 
 # XSStrike has no package release on PyPI: pin the git tag and its commit.
 ARG XSSTRIKE_REF=3.1.6
