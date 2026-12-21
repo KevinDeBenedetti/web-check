@@ -52,15 +52,13 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # ── CI — Security (secret scan + Python audit) ────────────────────────────
+  # ── CI — Security (secret scan + OSV audit) ────────────────────────────
   security:
     name: Security
     if: github.event_name == 'pull_request'
     uses: KevinDeBenedetti/github-workflows/.github/workflows/security.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # v0.61.1
     with:
-      run-node-audit: false
-      run-python-audit: true
-      python-working-directory: "."
+      run-osv-scan: true
       run-secret-scan: true
       run-codeql: false
     permissions:
@@ -140,7 +138,3 @@ jobs:
     name: Sync docs → central repo
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: KevinDeBenedetti/github-workflows/.github/workflows/cd-docs.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # v0.61.1
-    with:
-      client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-    secrets:
-      APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
