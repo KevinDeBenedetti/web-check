@@ -1,6 +1,6 @@
 [project]
 name = "web-check"
-version = "0.1.1"
+version = "0.1.2"
 description = "Docker-based security scanning toolkit"
 authors = [
     {name = "Kevin De Benedetti", email = "contact@kevindb.dev"},
