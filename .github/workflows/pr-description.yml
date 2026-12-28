@@ -19,7 +19,7 @@ permissions: {}
 jobs:
   describe:
     # On a release, like the other shared workflows of this repository (ci-cd.yml).
-    uses: KevinDeBenedetti/github-workflows/.github/workflows/pr-description.yml@82f3cdfdb89a276f2a9ccbf446cf1e8fdd13da25 # v0.61.1
+    uses: KevinDeBenedetti/github-workflows/.github/workflows/pr-description.yml@16a5d2d6a6677645db358ee81b5507e7e3027435 # v0.63.0
     permissions:
       contents: read          # check out the pull request history
       pull-requests: write    # rewrite the managed block of the PR body
