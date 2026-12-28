@@ -4,7 +4,7 @@
 # ── Web UI build ────────────────────────────────────────────────────────────
 # Node LTS majors are switched by hand, together with node-version in
 # .github/workflows/ci-cd.yml (the CI builds the UI too): Renovate ignores them.
-FROM node:26-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS web-build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS web-build
 
 WORKDIR /web
 
